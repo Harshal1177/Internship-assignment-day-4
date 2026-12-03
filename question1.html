@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Change Heading Colour</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h1 id="heading">Welcome to jQuery</h1>
+
+    <button id="btn">Change Colour</button>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#btn").click(function() {
+                $("#heading").css("color", "blue");
+            });
+
+        });
+    </script>
+
+</body>
+</html>

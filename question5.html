@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>Employee Details</h2>
+
+    <button id="load">Load Employee</button>
+
+    <div id="result"></div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#load").click(function() {
+
+                $.get(
+                    "https://jsonplaceholder.typicode.com/users/1",
+
+                    function(data) {
+
+                        $("#result").html("");
+
+                        $("#result").append(
+                            $("<p>").text("Name: " + data.name)
+                        );
+
+                        $("#result").append(
+                            $("<p>").text("Email: " + data.email)
+                        );
+
+                        $("#result").append(
+                            $("<p>").text("Phone: " + data.phone)
+                        );
+
+                        $("#result").append(
+                            $("<p>").text("Company: " + data.company.name)
+                        );
+
+                    }
+                ).fail(function() {
+
+                    $("#result").text("Unable to load employee details.");
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

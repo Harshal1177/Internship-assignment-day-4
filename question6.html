@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form id="register">
+
+        Name:
+        <input type="text" id="name"><br><br>
+
+        Email:
+        <input type="text" id="email"><br><br>
+
+        Mobile:
+        <input type="text" id="mobile"><br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="error" style="color:red;"></p>
+    <p id="success" style="color:green;"></p>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#register").submit(function(event) {
+
+                event.preventDefault();
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+                let mobile = $("#mobile").val().trim();
+
+                $("#error").text("");
+                $("#success").text("");
+
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                let mobilePattern = /^[0-9]{10}$/;
+
+                if (name == "") {
+
+                    $("#error").text("Please enter your name");
+
+                }
+                else if (!emailPattern.test(email)) {
+
+                    $("#error").text("Enter a valid email");
+
+                }
+                else if (!mobilePattern.test(mobile)) {
+
+                    $("#error").text("Enter a valid 10-digit mobile number");
+
+                }
+                else {
+
+                    $("#success").text("Registration Successful!");
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

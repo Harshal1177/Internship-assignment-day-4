@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>My To-Do List</h2>
+
+    <input type="text" id="task" placeholder="Enter a task">
+
+    <button id="add">Add Task</button>
+
+    <ul id="list"></ul>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#add").click(function() {
+
+                let task = $("#task").val();
+
+                if (task != "") {
+
+                    $("#list").append(
+                        "<li>" + $("<div>").text(task).html() +
+                        " <button class='delete'>Delete</button></li>"
+                    );
+
+                    $("#task").val("");
+                }
+
+            });
+
+            $("#list").on("click", ".delete", function() {
+
+                $(this).closest("li").remove();
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

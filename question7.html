@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Listing</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>Product Listing</h2>
+
+    <button id="load">Load Products</button>
+
+    <div id="products"></div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#load").click(function() {
+
+                $("#products").text("Loading products...");
+
+                $.get(
+                    "https://fakestoreapi.com/products",
+
+                    function(data) {
+
+                        $("#products").html("");
+
+                        $.each(data, function(index, product) {
+
+                            let item = $("<div>");
+
+                            item.append(
+                                $("<h3>").text(product.title)
+                            );
+
+                            item.append(
+                                $("<p>").text("Price: $" + product.price)
+                            );
+
+                            item.append(
+                                $("<p>").text("Category: " + product.category)
+                            );
+
+                            $("#products").append(item);
+
+                            $("#products").append("<hr>");
+
+                        });
+
+                    }
+                ).fail(function() {
+
+                    $("#products").text("Unable to load products.");
+
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
